@@ -1,6 +1,5 @@
 # Sembolik Yapay Zekâdan Büyük Dil Modellerine: Evrim, Mimari ve Değerlendirme Bilinci
-## 1. Yapay Zekanın Hikayesi (1950-Günümüz)
-Yapay zeka bir soruyla başladı.
+## 1. Yapay Zekanın Hikayesi (1950-Günümüz)Yapay zeka bir soruyla başladı.
 "Makineler düşünebilir mi?" 
 1950 yılında Alan Turing bu soruyu sorarken Turing Testi'ni denemeyi önerdi. Turing'in önerdiği test, zekâyı içsel bilinç yerine gözlemlenebilir davranış üzerinden değerlendirmeyi varsayıyordu. Eğer bir makine, bir insanla ayırt edilemeyecek şekilde iletişim kurabiliyorsa, ona "zeki" diyebilir miydik? 
 Bu yaklaşım, yapay zekânın ilk değerlendirme paradigmasını oluşturdu:
