@@ -14,7 +14,7 @@ Anlam Derinliği: Cevap yorum içeriyor mu, yoksa tekrar mı ediyor?
 
 Bu sorular günümüzün LLM değerlendirme boyutlarının temelini oluşturuyor.
 
-##2. Uzman Sistemler Dönemi: Kural Tabanlı Zekâ
+## 2. Uzman Sistemler Dönemi: Kural Tabanlı Zekâ
 1970'lerde geliştirilen MYCIN gibi sistemler IF–THEN kurallarıyla çalışıyordu.
 Örneğin: IF ateş > 38°C THEN antibiyotik öner.
 Bu sistemler tutarlıydı ancak öğrenemezdi. Bilgi elle yazılırdı.
@@ -25,7 +25,7 @@ Kuralların tutarlılığı
 Ancak esneklik sınırlıydı.
  Zekâ, eğitilmiyor; yalnızca programlanıyordu.
 
-##3. Makine Öğrenmesinden Anlam Öğrenmeye
+## 3. Makine Öğrenmesinden Anlam Öğrenmeye
 1990'larla birlikte paradigma değişti: Kural yazmak yerine veriden örüntü çıkarmak.
 Makine Öğrenmesi (ML): Veri içindeki istatistiksel kalıpları öğrenir.
 Derin Öğrenme (DL): Çok katmanlı sinir ağlarıyla soyut temsiller üretir.
@@ -38,7 +38,7 @@ LLM anlamı yeniden kurar.
 
 Bu fark, değerlendirme çerçevesini kökten değiştirir.
 
-##4. Transformer Devrimi ve Attention Mekanizması
+## 4. Transformer Devrimi ve Attention Mekanizması
 2017'de yayımlanan "Attention Is All You Need" makalesi Transformer mimarisini tanıttı. Transformer'ın temel farkı şudur:
 Tüm kelimelere aynı anda bakar ve aralarındaki ilişkilere "dikkat skorları" atar.
 Örneğin: "Elma yere düştü çünkü rüzgar kuvvetliydi."
@@ -46,7 +46,8 @@ Model, "düştü" ile "rüzgar" arasındaki ilişkiyi güçlü, "elma" ile "kuvv
 Attention şu soruya cevap verir:
 "Bu bağlamda neye odaklanmalıyım?"
 Dil artık doğrusal bir zincir değil, ilişkisel bir ağdır.
-5. Tokenizasyon: Görünmeyen Sınır
+
+## 5. Tokenizasyon: Görünmeyen Sınır
 LLM'ler metni doğrudan anlamaz. Önce tokenlara böler.
 Örneğin: "Yapay zekâ geleceği değiştiriyor."
 Türkçede şu şekilde parçalanabilir:
@@ -56,10 +57,9 @@ Bu durumun etkileri:
 Daha fazla token → daha yüksek hesaplama maliyeti
 Morfolojik zenginlik → daha fazla parçalanma
 Parçalanma → anlam kayması riski
-
 Bu nedenle Türkçe gibi eklemeli dillerde model eğitimi çok daha zorludur.
 
-##6. LLM'ler "Cevap Üretici" Değil, "Anlam Kurucu" Sistemlerdir
+## 6. LLM'ler "Cevap Üretici" Değil, "Anlam Kurucu" Sistemlerdir
 Bir LLM, doğru cevabı ezberlemez.
 Bir sonraki token'ın olasılığını tahmin eder.
 Örneğin: "Bir öğrenci sınavdan düşük not alırsa öğretmen nasıl yaklaşmalıdır?"
@@ -76,7 +76,7 @@ Hizalama stratejileri
 
 Dolayısıyla değerlendirme hiçbir zaman tek boyutlu olamaz.
 
-##7. Gelecek Perspektifi: Optimizasyon mu, Etik mi?
+## 7. Gelecek Perspektifi: Optimizasyon mu, Etik mi?
 LLM'ler eğitimden iş dünyasına kadar birçok alanda kullanılıyor.
 Temel sorular şunlar:
 Yapay zekâ insan zekâsını taklit mi ediyor, tamamlıyor mu?
