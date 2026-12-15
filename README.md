@@ -1,31 +1,56 @@
-# LLM Evaluation Framework Notes
+# LLM Evaluation Framework
 
-Bu repository, Büyük Dil Modellerinin değerlendirme boyutlarını sistematik olarak inceleyen bir çalışmadır.
+Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Dil Modellerinin (LLM) çok boyutlu değerlendirme mimarisini, **Stanford HELM** (Holistic Evaluation of Language Models) yaklaşımını, **EvalOps** parametrelerini ve **Türkçe dil yapısı** özelindeki değerlendirme metodolojisini genel bir mühendislik çerçevesinde ele alır.
 
-## İçerik
-
-- Yapay Zekanın Evrimi
-- LLM Temelleri
-- Evaluation Parametreleri
-- Senaryo Bazlı Analizler
-- Trade-off Tartışmaları
-
-> Evaluation tek bir skor değildir.
+> Evaluation tek bir skor değildir.  
 > Çok amaçlı bir optimizasyon problemidir.
 
 ---
 
-## Uygulamalı EvalOps Modülü: `bilge-eval/`
+## Temel Odak Alanları
 
-Bu depodaki kavramsal değerlendirme çerçevesini somut, modüler ve tekrarlanabilir bir değerlendirme boru hattına dönüştürmek amacıyla TÜBİTAK BİLGEM tarafından yayımlanan açık ağırlıklı **BİLGE** dil modeli ailesi için [`bilge-eval/`](bilge-eval/README.md) modülü eklenmiştir.
+- **Modelden Bağımsız Çok Boyutlu Değerlendirme:** Doğruluk (`Truthfulness`), fayda (`Helpfulness`), güvenlik (`Safety`), adalet (`Bias`), açıklık (`Clarity`), tutarlılık (`Consistency`), verimlilik (`Efficiency`) ve sağlamlık (`Robustness`) eksenlerinde bütüncül ölçüm.
+- **Stanford HELM Yaklaşımı:** Tekil liderlik tablosu skorları yerine senaryo–metrik matrisi üzerinden şeffaf, tekrarlanabilir ve karşılaştırılabilir değerlendirme tasarımı.
+- **Parametreler Arası Trade-Off Analizi:** Güvenlik–yardımseverlik, verimlilik–açıklık, bağlam uzunluğu–maliyet ve doğruluk–gecikme arasındaki çok amaçlı optimizasyon dengeleri.
+- **Türkçe Özelinde Değerlendirme Metodolojisi:** Sondan eklemeli morfoloji, tokenizasyon parçalanması, olumsuzluk ekleri (`-ma/-me`, `-sız/-siz`), edilgen çatı, uzunluk-normalize metrikler (`acc_norm`) ve Türkçe kıyaslama setleri.
 
-### Modülün Temel Bileşenleri
+---
 
-- **Tekrarlanabilir `lm-evaluation-harness` Görevleri (`configs/`):** `BILGEM-AI/Bilge-9B-base` saf tamamlama modeli için sohbet şablonu (`--apply_chat_template`) olmadan, deterministik tohumlarla (`seed: 42`) resmî `BILGEM-AI/*` setlerinin (`Hellaswag-TR`, `PIQA-TR`, `ARC-Challenge-TR`, `GSM8K-TR`, `EA-MT-Benchmark-1375`) yeniden üretimi ve Türkçe ekosistem benchmark şablonları (`TR-MMLU`, `CETVEL`, `Mukayese`, `TurBLiMP`).
-- **BF16 Gövde + FP32 `lm_head` Hassasiyet Sarmalayıcısı (`scripts/fp32_head_loader.py`):** BF16 çıkarım sırasında `lm_head` çıkış projeksiyonunda oluşabilecek sayısal yuvarlama sapmalarını engellemek amacıyla `lm_head` ağırlıklarını ve logit hesaplamasını FP32'de sabitleyen isteğe bağlı PyTorch / Transformers / `lm-eval` sarmalayıcısı.
-- **Türkçe Olumsuzluk ve Mevzuat Odaklı Embedding Değerlendirme Hattı (`evals/embedding_negation_tr.py`):** MacBook Air M1 (MPS/CPU) ve düşük VRAM ortamlarında `BILGEM-AI/Bilge-embedding-1B` modelini Türkçenin sondan eklemeli yapısına, olumsuzluk eklerine (`-ma/-me`, `-sız/-siz`), edilgen çatıya ve finans/mevzuat istisnalarına duyarlı 30 zorlayıcı çift üzerinde (`Recall@1`, `Recall@3`, `MRR`, negatif çift ayrım marjı) test eden boru hattı (`--dry-run` destekli).
+## Yazı Dizisi Yol Haritası (`medium-articles/`)
 
-Kurulum adımları, donanım gereksinimleri ve zero-shot / few-shot / `acc_norm` parametre analizleri için ayrıntılı dokümantasyona bakınız: **[bilge-eval/README.md](bilge-eval/README.md)**
+[`medium-articles/`](medium-articles/) klasörü altında ilerleyen **11 bölümlük** genel LLM Değerlendirme ve EvalOps yazı dizisi, teoriden uygulamaya uzanan ana omurgayı oluşturur:
 
-> **Built with Bilge — https://bilge.gov.tr/license**  
-> **Bilge ile geliştirilmiştir — https://bilge.gov.tr/license**
+| Bölüm | Başlık / Kapsam | Odak Boyutları | Durum |
+| :---: | :--- | :--- | :---: |
+| **01** | [Sembolik Yapay Zekâdan Büyük Dil Modellerine: Evrim, Mimari ve Değerlendirme Bilinci](medium-articles/01-ai-evolution.md) | Tarihsel evrim, Attention, Türkçe tokenizasyon, değerlendirme bilinci | ✅ Yayımlandı |
+| **02** | [Yapay Zekanın Vicdanı: LLM Değerlendirme Parametreleri ve EvalOps](medium-articles/02-llm-evaluation-parameters-and-evalops.md) | 8 temel parametre, trade-off dengesi, yaşayan pratik olarak EvalOps | ✅ Yayımlandı |
+| **03** | Stanford HELM Yaklaşımı: Bütüncül Değerlendirme Taksonomisi | Senaryo × metrik matrisi, kapsama alanı ve şeffaflık ilkeleri | 📝 Planlandı |
+| **04** | Senaryo Bazlı Akıl Yürütme Analizleri | Aritmetik akıl yürütme, mantıksal tümdengelim ve sağduyu | 📝 Planlandı |
+| **05** | Doğruluk, Kalibrasyon ve Halüsinasyon Ölçümü | `Truthfulness`, güven kalibrasyonu ve bilmediğini kabul etme | 📝 Planlandı |
+| **06** | Sağlamlık, Güvenlik ve Adalet Değerlendirmesi | `Robustness`, `Safety`, `Bias`, kör nokta testleri ve KVKK/GDPR uyumu | 📝 Planlandı |
+| **07** | Verimlilik ve Çok Amaçlı Trade-Off Optimizasyonu | Doğruluk × gecikme × maliyet × güvenlik Pareto analizleri | 📝 Planlandı |
+| **08** | Türkçe Dil Yapısı Özelinde Değerlendirme Metodolojisi | Sondan eklemeli morfoloji, olumsuzluk/edilgen çatı, `acc` vs. `acc_norm` | 📝 Planlandı |
+| **09** | Deterministik Kıyaslama Tasarımı ve Sayısal Hassasiyet | Zero-shot vs. few-shot, base vs. instruct ayrımı, `lm-evaluation-harness` | 📝 Planlandı |
+| **10** | Gömme (Embedding) ve RAG Değerlendirme Mimarisi | Recall@K, MRR, zorlayıcı negatif ayrım marjı, bağlamsal sadakat | 📝 Planlandı |
+| **11** | Üretimde Sürekli EvalOps ve Regresyon Yönetimi | CI/CD değerlendirme kapıları, sürüm izleme ve canlı performans denetimi | 📝 Planlandı |
+
+---
+
+## Depo Yapısı
+
+```text
+llm-evaluation-framework/
+├── README.md            # Genel değerlendirme mimarisi ve yazı dizisi yol haritası
+├── medium-articles/     # 11 bölümlük genel LLM değerlendirme & EvalOps yazı dizisi
+└── bilge-eval/          # İlk uygulamalı vaka çalışması (TÜBİTAK BİLGEM BİLGE ailesi)
+```
+
+---
+
+## Uygulamalı Vaka Çalışması (Case Study #1): [`bilge-eval/`](bilge-eval/README.md)
+
+Bu depoda geliştirilen modelden bağımsız EvalOps metodolojisinin ulusal, açık ağırlıklı **TÜBİTAK BİLGEM BİLGE** dil modeli ailesi üzerindeki ilk uygulamalı vaka çalışmasıdır. Modül; `lm-evaluation-harness` tabanlı deterministik Türkçe kıyaslama yapılandırmalarını, BF16 gövdede FP32 `lm_head` hassasiyet sarmalayıcısını ve Türkçe olumsuzluk/mevzuat duyarlılığına odaklanan embedding değerlendirme hattını içerir.
+
+Kurulum, donanım gereksinimleri ve çalıştırma adımları için: **[bilge-eval/README.md](bilge-eval/README.md)**
+
+> *Not (`bilge-eval/` vaka çalışması lisans atfı):* **Built with Bilge — https://bilge.gov.tr/license** · **Bilge ile geliştirilmiştir — https://bilge.gov.tr/license**
