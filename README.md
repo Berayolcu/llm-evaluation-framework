@@ -25,7 +25,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 | **01** | [Sembolik Yapay Zekâdan Büyük Dil Modellerine: Evrim, Mimari ve Değerlendirme Bilinci](medium-articles/01-ai-evolution.md) | Tarihsel evrim, Attention, Türkçe tokenizasyon, değerlendirme bilinci | ✅ Yayımlandı |
 | **02** | [Yapay Zekanın Vicdanı: LLM Değerlendirme Parametreleri ve EvalOps](medium-articles/02-llm-evaluation-parameters-and-evalops.md) | 8 temel parametre, trade-off dengesi, yaşayan pratik olarak EvalOps | ✅ Yayımlandı |
 | **03** | [Tek Bir Skorun Ötesinde: Stanford HELM, Akıl Yürütme Senaryoları ve Değerlendirme Pratiği](medium-articles/03-stanford-helm-reasoning-and-evaluation-practice.md) | Stanford HELM ilkeleri, akıl yürütme senaryoları, kalibrasyon, uygulamalı puanlama ve hibrit EvalOps | ✅ Yayımlandı |
-| **04** | Senaryo Bazlı Akıl Yürütme Analizleri | Aritmetik akıl yürütme, mantıksal tümdengelim ve sağduyu | 📝 Planlandı |
+| **04** | [Gerçeklik ile Fayda Arasındaki İnce Çizgi: Truthfulness, Helpfulness ve Halüsinasyon Anatomisi](medium-articles/04-truthfulness-helpfulness-and-hallucination-anatomy.md) | `Truthfulness`, `Helpfulness`, halüsinasyon türleri, dalkavukluk (`sycophancy`), doğrulama hiyerarşisi ve kısıtlama trade-off'ları | ✅ Yayımlandı |
 | **05** | Doğruluk, Kalibrasyon ve Halüsinasyon Ölçümü | `Truthfulness`, güven kalibrasyonu ve bilmediğini kabul etme | 📝 Planlandı |
 | **06** | Sağlamlık, Güvenlik ve Adalet Değerlendirmesi | `Robustness`, `Safety`, `Bias`, kör nokta testleri ve KVKK/GDPR uyumu | 📝 Planlandı |
 | **07** | Verimlilik ve Çok Amaçlı Trade-Off Optimizasyonu | Doğruluk × gecikme × maliyet × güvenlik Pareto analizleri | 📝 Planlandı |
