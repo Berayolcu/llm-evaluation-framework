@@ -1,0 +1,20 @@
+task: tr_eval_piqa
+dataset_path: BILGEM-AI/PIQA-TR
+validation_split: validation
+output_type: multiple_choice
+num_fewshot: 0
+fewshot_delimiter: "\n\n"
+target_delimiter: " "
+doc_to_text: "Soru: {{ goal }}\nCevap:"
+doc_to_choice: "{{ [sol1, sol2] }}"
+doc_to_target: "{{ label | int if label is defined else answer | int }}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  source_manifest: configs/bilge_9b_tr_benchmarks.yaml

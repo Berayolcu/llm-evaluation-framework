@@ -1,0 +1,14 @@
+group: berayolcu_tr_ecosystem_suite
+task:
+  - tr_eval_tr_mmlu
+  - tr_eval_cetvel
+  - tr_eval_mukayese
+  - tr_eval_turblimp
+aggregate_metric_list:
+  - metric: acc_norm
+    aggregation: mean
+    weight_by_size: false
+metadata:
+  version: 1.0
+  project_id: berayolcu-bilge-eval
+  attribution: "Built with Bilge — https://bilge.gov.tr/license"

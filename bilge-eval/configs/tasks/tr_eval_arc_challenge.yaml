@@ -1,0 +1,21 @@
+task: tr_eval_arc_challenge
+dataset_path: BILGEM-AI/ARC-Challenge-TR
+training_split: train
+test_split: test
+output_type: multiple_choice
+num_fewshot: 25
+fewshot_delimiter: "\n\n"
+target_delimiter: " "
+doc_to_text: "Soru: {{ question }}\nCevap:"
+doc_to_choice: "{{ choices.text }}"
+doc_to_target: "{{ choices.label.index(answerKey) }}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  source_manifest: configs/bilge_9b_tr_benchmarks.yaml

@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "dataset_id": "berayolcu-tr-negation-retrieval-v1",
+    "version": "1.0.0",
+    "language": "tr",
+    "description": "Türkçenin sondan eklemeli yapısına, olumsuzluk eklerine (-ma/-me, -sız/-siz), edilgen çatıya ve finans/mevzuat istisnalarına duyarlı 30 zorlayıcı pozitif/negatif sorgu-doküman çifti.",
+    "license_attribution_en": "Built with Bilge — https://bilge.gov.tr/license",
+    "license_attribution_tr": "Bilge ile geliştirilmiştir — https://bilge.gov.tr/license",
+    "categories": [
+      "olumsuzluk_fiil_mame",
+      "yokluk_eki_siz_suz",
+      "edilgen_cati_ve_ozne_rolu",
+      "sondan_eklemeli_morfoloji",
+      "finans_ve_mevzuat_istisnalari"
+    ]
+  },
+  "pairs": [
+    {
+      "id": "tr_neg_001",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "-ma/-me fiil olumsuzluğu (açık rıza)",
+      "query": "Müşterinin açık rızası alınmadan kişisel veriler üçüncü kişilere aktarılabilir mi?",
+      "positive_doc": "6698 sayılı KVKK uyarınca kanunda öngörülen istisnalar hariç olmak üzere ilgili kişinin açık rızası bulunmadan kişisel veriler üçüncü kişilere aktarılamaz.",
+      "hard_negative_doc": "6698 sayılı KVKK uyarınca ilgili kişinin açık rızası alındıktan sonra kişisel veriler aydınlatma metninde belirtilen amaçlar dahilinde üçüncü kişilere aktarılabilir.",
+      "notes": "aktarılamaz vs aktarılabilir; alınmadan vs alındıktan sonra."
+    },
+    {
+      "id": "tr_neg_002",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "-ma/-me geniş zaman olumsuzluğu (vadesi bozulmayan mevduat)",
+      "query": "Vadesinden önce bozulmayan vadeli mevduat hesabından erken çekim cezası kesilir mi?",
+      "positive_doc": "Vadesi dolmadan bozulmayan vadeli mevduat hesaplarında yalnızca yasal gelir vergisi stopajı uygulanır; herhangi bir erken çekim cezası kesilmez.",
+      "hard_negative_doc": "Vadesinden önce bozulan vadeli mevduat hesaplarında taahhüt edilen faiz oranı geçerliliğini kaybeder ve erken çekim nedeniyle getiri kaybı oluşur.",
+      "notes": "bozulmayan/kesilmez vs bozulan/kaybeder."
+    },
+    {
+      "id": "tr_neg_003",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "-maz/-mez olumsuzluk eki (kredi kartı asgari ödeme)",
+      "query": "Kredi kartı ekstre borcunun tamamını son ödeme tarihinde ödeyen kullanıcıya alışveriş faizi işler mi?",
+      "positive_doc": "Hesap özeti borcunun tamamının son ödeme tarihine kadar ödenmesi halinde dönem içi alışveriş tutarlarına akdi veya gecikme faizi işletilmez.",
+      "hard_negative_doc": "Hesap özeti borcunun yalnızca asgari tutarının son ödeme tarihinde ödenmesi halinde kalan dönem içi alışveriş bakiyesine akdi faiz işletilir.",
+      "notes": "işletilmez vs işletilir."
+    },
+    {
+      "id": "tr_neg_004",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "Fiil olumsuzluğu (çift aşamalı doğrulama olmadan EFT)",
+      "query": "İki aşamalı kimlik doğrulama tamamlanmadan internet bankacılığından para transferi onaylanır mı?",
+      "positive_doc": "Bankacılık güvenlik yönetmeliği gereği iki aşamalı kimlik doğrulama adımı başarıyla tamamlanmadan internet bankacılığı üzerinden para transferi talimatı onaylanmaz.",
+      "hard_negative_doc": "Bankacılık güvenlik yönetmeliği gereği iki aşamalı kimlik doğrulama adımı başarıyla tamamlandıktan sonra internet bankacılığı üzerinden para transferi talimatı anında onaylanır.",
+      "notes": "tamamlanmadan/onaylanmaz vs tamamlandıktan sonra/onaylanır."
+    },
+    {
+      "id": "tr_neg_005",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "-ma/-me yasaklama kipi (içeriden öğrenenlerin ticareti)",
+      "query": "Kamuya açıklanmamış içsel bilgiye sahip şirket yöneticileri pay alım satımı yapabilir mi?",
+      "positive_doc": "Sermaye Piyasası Kanunu gereği kamuya henüz açıklanmamış içsel bilgilere erişimi bulunan yöneticiler bu bilgilere dayanarak pay alım satımı yapamaz.",
+      "hard_negative_doc": "Sermaye Piyasası Kanunu gereği kamuya açıklanmış finansal tablolar yayımlandıktan sonra şirket yöneticileri bildirim yükümlülüğünü yerine getirerek pay alım satımı yapabilir.",
+      "notes": "açıklanmamış/yapamaz vs açıklanmış/yapabilir."
+    },
+    {
+      "id": "tr_neg_006",
+      "category": "olumsuzluk_fiil_mame",
+      "phenomenon": "Olumsuzluk eki + koşul (yazılı bildirim yapılmaması)",
+      "query": "Sigortalı kaza bildirimini yasal sürede yapmazsa tazminat hakkı kendiliğinden her durumda tamamen düşer mi?",
+      "positive_doc": "Türk Ticaret Kanunu uyarınca riziko bildiriminin gecikmesi halinde kusur ve zarar artışı ispatlanmadıkça sigortalının tazminat hakkı kendiliğinden tamamen ortadan kalkmaz.",
+      "hard_negative_doc": "Türk Ticaret Kanunu uyarınca rizikonun gerçekleştiğini bildiren sigortalı, gerekli ekspertiz belgelerini eksiksiz sunduğunda tazminat hakkını yasal süre içinde tahsil eder.",
+      "notes": "ispatlanmadıkça/kalkmaz vs sunduğunda/tahsil eder."
+    },
+    {
+      "id": "tr_neg_007",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-sız/-siz yokluk eki (teminatsız vs teminatlı kredi)",
+      "query": "İpotek veya rehin göstermeden teminatsız ticari kredi başvurusu nasıl değerlendirilir?",
+      "positive_doc": "Teminatsız ticari krediler, gayrimenkul ipoteği veya menkul rehni talep edilmeksizin işletmenin nakit akışı, bilanço gücü ve kredi kayıt bürosu puanı üzerinden değerlendirilir.",
+      "hard_negative_doc": "Teminatlı ticari krediler, taşınmaz ipoteği, nakit blokaj veya ticari işletme rehni tesis edilerek daha yüksek kredi limitleriyle kullandırılır.",
+      "notes": "teminatsız/talep edilmeksizin vs teminatlı/tesis edilerek."
+    },
+    {
+      "id": "tr_neg_008",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-siz yokluk eki (kefilsiz ihtiyaç kredisi)",
+      "query": "Üçüncü bir kişinin garantisi olmadan kefilsiz tüketici kredisi çekmek mümkün müdür?",
+      "positive_doc": "Düzenli belgelenebilir gelire ve yeterli kredi notuna sahip başvuru sahipleri, şahsi kefalet şartı aranmaksızın kefilsiz tüketici kredisi kullanabilir.",
+      "hard_negative_doc": "Kredi notu eşik değerin altında kalan başvuru sahipleri için bankalar gelir belgeli bir kefil talep ederek kefilli tüketici kredisi tahsis edebilir.",
+      "notes": "kefilsiz/aranmaksızın vs kefilli/talep ederek."
+    },
+    {
+      "id": "tr_neg_009",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-siz yokluk eki (faizsiz vs faizli finansman)",
+      "query": "Katılım bankalarında faizsiz finansman yöntemiyle araç alımı nasıl işler?",
+      "positive_doc": "Katılım bankaları faizsiz finansman prensipleri çerçevesinde aracı satıcıdan peşin satın alır ve belirlenen kâr payı eklenerek müşteriye vadeli olarak satar.",
+      "hard_negative_doc": "Mevduat bankaları faizli taşıt kredisi kapsamında müşteriye nakit kredi kullandırır ve anapara üzerinden aylık bileşik faiz oranıyla taksit tahsil eder.",
+      "notes": "faizsiz kâr payı modeli vs faizli nakit kredi modeli."
+    },
+    {
+      "id": "tr_neg_010",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-suz yokluk eki (komisyonsuz vs komisyonlu işlem)",
+      "query": "Dijital kanallardan yapılan komisyonsuz hisse senedi işlemlerinin koşulları nelerdir?",
+      "positive_doc": "Kampanya dahilindeki dijital yatırım hesaplarında belirli aylık işlem hacmine kadar borsa payı dışındaki aracı kurum ücretleri alınmaz ve işlemler komisyonsuz gerçekleştirilir.",
+      "hard_negative_doc": "Standart yatırım hesaplarında her pay alım satım emrinde işlem tutarı üzerinden kademeli oranlarla komisyonlu aracılık ücreti tahsil edilir.",
+      "notes": "komisyonsuz vs komisyonlu."
+    },
+    {
+      "id": "tr_neg_011",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-sız yokluk eki (onaysız vs onaylı kredi kartı limit artışı)",
+      "query": "Kart hamilinin talebi ve onayı olmadan onaysız kredi kartı limit artışı yapılabilir mi?",
+      "positive_doc": "Banka Kartları ve Kredi Kartları Yönetmeliği gereği kart hamilinin açık talebi ve onayı bulunmaksızın bankalar tarafından onaysız kredi kartı limit artışı yapılamaz.",
+      "hard_negative_doc": "Kart hamilinin mobil bankacılık üzerinden verdiği düzenli limit artışı talimatı ve açık onayı doğrultusunda onaylı kredi kartı limit güncellemesi yapılabilir.",
+      "notes": "onaysız/bulunmaksızın/yapılamaz vs onaylı/doğrultusunda/yapılabilir."
+    },
+    {
+      "id": "tr_neg_012",
+      "category": "yokluk_eki_siz_suz",
+      "phenomenon": "-siz yokluk eki (bildirimsiz vs bildirimli hesap kapatma)",
+      "query": "Banka müşteri hesabını önceden haber vermeden bildirimsiz şekilde kapatabilir mi?",
+      "positive_doc": "Mevzuatta öngörülen suç gelirlerinin aklanması şüphesi gibi zorunlu haller dışında banka, müşteriye makul süre önceden bildirim yapmadan bildirimsiz hesap kapatma işlemi uygulayamaz.",
+      "hard_negative_doc": "Müşteriye sözleşmede belirlenen iletişim kanallarıyla önceden yazılı ihbar gönderilerek bildirimli hesap kapatma prosedürü yürürlüğe konulabilir.",
+      "notes": "bildirimsiz/uygulayamaz vs bildirimli/konulabilir."
+    },
+    {
+      "id": "tr_neg_013",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen çatı ve fail rolü (kim tarafından denetlenir)",
+      "query": "Türkiye'de faaliyet gösteren mevduat ve katılım bankaları hangi kurum tarafından denetlenmektedir?",
+      "positive_doc": "5411 sayılı Bankacılık Kanunu kapsamında Türkiye'de faaliyet gösteren tüm mevduat ve katılım bankaları Bankacılık Düzenleme ve Denetleme Kurumu (BDDK) tarafından denetlenmektedir.",
+      "hard_negative_doc": "Mevduat ve katılım bankalarının kendi iç kontrol birimleri, şube operasyonlarını ve kredi tahsis süreçlerini periyodik olarak denetleyerek yönetim kuruluna raporlamaktadır.",
+      "notes": "BDDK tarafından denetlenmektedir vs bankaların kendisinin denetlemesi."
+    },
+    {
+      "id": "tr_neg_014",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen çatı fail değişimi (sözleşmenin müşteri vs banka tarafından feshi)",
+      "query": "Süresiz bankacılık hizmet sözleşmesinin tüketici tarafından tek taraflı feshedilmesi hangi koşullara tabidir?",
+      "positive_doc": "Süresiz bankacılık hizmet sözleşmeleri tüketici tarafından herhangi bir gerekçe gösterilmeksizin ve cezai şart ödenmeksizin yazılı veya kalıcı veri saklayıcısı bildirimiyle feshedilebilir.",
+      "hard_negative_doc": "Süresiz bankacılık hizmet sözleşmeleri banka tarafından haklı nedenlerin ortaya çıkması durumunda sözleşmede öngörülen ihbar süresine uyularak tek taraflı feshedilebilir.",
+      "notes": "tüketici tarafından feshedilebilir vs banka tarafından feshedilebilir."
+    },
+    {
+      "id": "tr_neg_015",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen çatı sorumluluk yüklenmesi (kart hamili vs banka)",
+      "query": "Kayıp bildiriminden sonra gerçekleşen yetkisiz kredi kartı harcamaları kim tarafından karşılanır?",
+      "positive_doc": "Kartın kaybolduğu veya çalındığı bankaya bildirildikten sonra gerçekleşen tüm yetkisiz harcamalar kart hamili yerine doğrudan kartı çıkaran banka tarafından karşılanır.",
+      "hard_negative_doc": "Kartın kaybolduğu bankaya bildirilmeden önceki son yirmi dört saat içinde gerçekleşen yetkisiz harcamalarda yasal üst sınıra kadar olan tutar kart hamili tarafından karşılanır.",
+      "notes": "bildirimden sonra banka tarafından vs bildirimden önce kart hamili tarafından."
+    },
+    {
+      "id": "tr_neg_016",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen / etken geçiş (alacak devri yönü)",
+      "query": "Faktoring şirketine devredilen ticari alacakların tahsilatı kim tarafından yürütülür?",
+      "positive_doc": "Temlik sözleşmesiyle faktoring şirketine devredilen faturalı ticari alacakların vadesinde takibi ve tahsilatı devralan faktoring şirketi tarafından yürütülür.",
+      "hard_negative_doc": "Faktoring şirketinin satıcı firmaya peşin olarak aktardığı ön finansman tutarı, satıcı firma tarafından işletme sermayesi ihtiyacını karşılamak üzere kullanılır.",
+      "notes": "faktoring şirketine devredilen alacağın tahsilatı vs satıcı firmaya aktarılan finansman."
+    },
+    {
+      "id": "tr_neg_017",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen çatı (ödülün iptal edilmesi vs kazanılması)",
+      "query": "İade edilen kredi kartı alışverişinden kazanılan puanlar banka tarafından geri alınır mı?",
+      "positive_doc": "Kampanya kapsamında yapılan bir alışverişin sonradan iptal veya iade edilmesi durumunda ilgili işlemden kazanılan puanlar banka tarafından hesaptan geri alınır.",
+      "hard_negative_doc": "Kampanya kapsamında yapılan ve iptal edilmeyen geçerli alışverişlerden kazanılan puanlar dönem sonu ekstresinde banka tarafından kart hesabına yüklenir.",
+      "notes": "iade edilmesi/geri alınır vs iptal edilmeyen/yüklenir."
+    },
+    {
+      "id": "tr_neg_018",
+      "category": "edilgen_cati_ve_ozne_rolu",
+      "phenomenon": "Edilgen çatı (kurul kararıyla onaylanan vs reddedilen)",
+      "query": "Kredi komitesi tarafından reddedilen kurumsal kredi başvurusu için yeniden değerlendirme süreci nasıldır?",
+      "positive_doc": "Kredi komitesi tarafından reddedilen kurumsal başvurular, eksik mali verilerin tamamlanması veya ek teminat sunulması şartıyla revize edilerek yeniden değerlendirmeye alınabilir.",
+      "hard_negative_doc": "Kredi komitesi tarafından onaylanan kurumsal başvurular, genel kredi sözleşmesinin imzalanması ve teminat tesisinin tamamlanmasıyla birlikte kullanıma açılır.",
+      "notes": "reddedilen vs onaylanan."
+    },
+    {
+      "id": "tr_neg_019",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "Yeterlilik olumsuzluğu (-eme/-ama: devredilemeyecek vs devredilebilecek)",
+      "query": "Üçüncü kişilere devredilemeyecek şahsa bağlı finansal haklar hangileridir?",
+      "positive_doc": "Kanun gereği şahsa sıkı sıkıya bağlı nitelik taşıyan emekli aylığı haczi muafiyeti ve bireysel haklar sözleşmeyle üçüncü kişilere devredilemeyecek haklar arasındadır.",
+      "hard_negative_doc": "Nama yazılı olmayan kıymetli evraklar ve ticari fatura alacakları ciro veya yazılı temlik sözleşmesi yoluyla üçüncü kişilere serbestçe devredilebilecek haklar arasındadır.",
+      "notes": "devredilemeyecek vs devredilebilecek — tek ek zinciri farkı."
+    },
+    {
+      "id": "tr_neg_020",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "Çift olumsuzluk (reddedilememesi = kabul zorunluluğu)",
+      "query": "Müşterinin yasal şartları eksiksiz karşılayan temel banka hesabı başvurusunun reddedilememesi ne anlama gelir?",
+      "positive_doc": "Mevzuattaki kimlik doğrulama ve uyum koşullarını eksiksiz sağlayan bir tüketicinin temel banka hesabı açılış talebinin keyfi biçimde reddedilememesi, bankanın bu başvuruyu kabul etmekle yükümlü olduğunu ifade eder.",
+      "hard_negative_doc": "Kimlik doğrulama belgeleri eksik olan veya yaptırım listesinde yer alan başvuru sahiplerinin hesap açılış talepleri banka uyum birimi tarafından gerekçeli olarak reddedilebilir.",
+      "notes": "reddedilememesi (çift olumsuzluk -> zorunluluk) vs reddedilebilir."
+    },
+    {
+      "id": "tr_neg_021",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "Sondan eklemeli yeterlilik olumsuzluğu (ertelenemez vs ertelenebilir)",
+      "query": "Vadesi geldiğinde hiçbir şekilde ertelenemez nitelikteki kamu alacakları nasıl tahsil edilir?",
+      "positive_doc": "Özel kanunlarda tecil kapsamı dışında tutulan ve vadesinde ertelenemez nitelikte sayılan bazı kamu alacakları, ödeme süresinin dolmasıyla birlikte gecikme zammı eklenerek doğrudan tahsil edilir.",
+      "hard_negative_doc": "Zor durum halini belgeleyen mükelleflerin tecil kapsamına giren vergi borçları teminat gösterilmesi şartıyla idarenin onayıyla otuz altı aya kadar ertelenebilir.",
+      "notes": "ertelenemez vs ertelenebilir."
+    },
+    {
+      "id": "tr_neg_022",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "-maksızın / -meksizin zarf-fiil eki",
+      "query": "Şubeye gitmeksizin uzaktan görüntülü görüşmeyle müşteri edinimi mümkün müdür?",
+      "positive_doc": "BDDK Uzaktan Kimlik Tespiti Yönetmeliği uyarınca yeni nesil çipli kimlik kartı ve canlı görüntülü görüşme kullanılarak şubeye gitmeksizin banka müşterisi olunabilir.",
+      "hard_negative_doc": "Eski tip nüfus cüzdanına sahip veya NFC destekli cihazı bulunmayan kişiler, şubeye bizzat giderek ıslak imzalı sözleşmeyle müşteri edinim sürecini tamamlayabilir.",
+      "notes": "gitmeksizin vs bizzat giderek."
+    },
+    {
+      "id": "tr_neg_023",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "Koşullu olumsuzluk (-mamışsa vs -mışsa)",
+      "query": "Konut kredisi ipoteği kredi borcu tamamen kapanmamışsa fek edilebilir mi?",
+      "positive_doc": "Konut kredisi borcu ve ferileri tamamen kapanmamışsa banka lehine tesis edilen ipotek kaydı, eşdeğer yeni bir teminat ikame edilmedikçe fek edilmez.",
+      "hard_negative_doc": "Konut kredisi anapara ve faiz borcu tamamen kapanmışsa banka tarafından hazırlanan ipotek fek yazısı tapu müdürlüğüne iletilerek ipotek kaydı kaldırılır.",
+      "notes": "kapanmamışsa/fek edilmez vs kapanmışsa/kaldırılır."
+    },
+    {
+      "id": "tr_neg_024",
+      "category": "sondan_eklemeli_morfoloji",
+      "phenomenon": "Yeterlilik olumsuzluğu (iptal edilemeyecek ödeme talimatı)",
+      "query": "FAST sistemi üzerinden gönderilen ve alıcı hesabına ulaşan bir transfer sonradan iptal edilemeyecek mi?",
+      "positive_doc": "TCMB FAST sistemiyle anlık olarak alıcı hesabına geçen ödeme işlemleri kesinleştiğinden gönderici tarafından tek taraflı olarak iptal edilemeyecek niteliktedir.",
+      "hard_negative_doc": "İleri tarihli olarak tanımlanan düzenli havale veya EFT talimatları, işlem günü gelmeden önce gönderici tarafından dijital bankacılık üzerinden iptal edilebilecek niteliktedir.",
+      "notes": "iptal edilemeyecek vs iptal edilebilecek."
+    },
+    {
+      "id": "tr_neg_025",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Mevzuat istisnası (TMSF sigorta kapsamı dışında kalan mevduat)",
+      "query": "Hangi mevduat hesapları TMSF sigorta kapsamı dışında bırakılmıştır?",
+      "positive_doc": "Türkiye'de münhasıran kıyı bankacılığı faaliyeti yürüten kuruluşlarda açılan hesaplar ile banka hâkim ortaklarının ve yöneticilerinin ilgili bankadaki mevduatları TMSF sigorta kapsamı dışındadır.",
+      "hard_negative_doc": "Yurt içi şubelerde gerçek ve tüzel kişiler adına açılan Türk lirası, döviz ve kıymetli maden cinsinden mevduat ve katılım fonları belirlenen yasal limite kadar TMSF sigortası kapsamındadır.",
+      "notes": "sigorta kapsamı dışındadır vs sigortası kapsamındadır."
+    },
+    {
+      "id": "tr_neg_026",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Mevzuat muafiyeti (SPK izahname yükümlülüğünden muafiyet)",
+      "query": "Hangi sermaye piyasası aracı ihraçları SPK izahname hazırlama yükümlülüğünden muaftır?",
+      "positive_doc": "Yalnızca nitelikli yatırımcılara satış veya belirli kişi sayısının altındaki tahsisli satış şeklinde gerçekleştirilen borçlanma aracı ihraçları izahname yerine ihraç belgesiyle yapılır ve izahname yükümlülüğünden muaftır.",
+      "hard_negative_doc": "Borsada işlem görmek üzere halka arz yoluyla geniş yatırımcı kitlesine sunulan pay ve tahvil ihraçlarında SPK onaylı kapsamlı bir izahname hazırlanması ve yayımlanması zorunludur.",
+      "notes": "izahname yükümlülüğünden muaftır vs izahname hazırlanması zorunludur."
+    },
+    {
+      "id": "tr_neg_027",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Gizlilik yasağı (MASAK şüpheli işlem bildirimi)",
+      "query": "MASAK'a yapılan şüpheli işlem bildirimi ilgili müşteriye haber verilebilir mi?",
+      "positive_doc": "5549 sayılı Kanun uyarınca yükümlüler, MASAK Başkanlığına şüpheli işlem bildiriminde bulunulduğunu işlemin taraflarına veya müşteriye hiçbir suretle açıklayamaz.",
+      "hard_negative_doc": "Bankalar, müşterinin hesap güvenliği kapsamında tespit edilen olağan dışı kart harcamalarını teyit etmek amacıyla işlem detaylarını SMS veya telefon yoluyla müşteriye bildirir.",
+      "notes": "müşteriye hiçbir suretle açıklayamaz vs müşteriye bildirir."
+    },
+    {
+      "id": "tr_neg_028",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Vergi istisnası (KKDF ve BSMV istisnasına tabi ihracat kredileri)",
+      "query": "İhracat taahhütlü krediler KKDF ve BSMV kesintisine tabi midir?",
+      "positive_doc": "İlgili mevzuatta belirlenen sürede ihracat taahhüdü kapatılan ihracat kredileri, kaynak kullanımını destekleme fonu (KKDF) ile banka ve sigorta muameleleri vergisi (BSMV) istisnasından yararlanır ve bu kesintilere tabi değildir.",
+      "hard_negative_doc": "Bireysel amaçlı kullanılan standart tüketici kredilerinde tahakkuk eden faiz tutarı üzerinden yürürlükteki oranlarda hem KKDF hem de BSMV kesintisi uygulanır.",
+      "notes": "istisnasından yararlanır/tabi değildir vs kesintisi uygulanır."
+    },
+    {
+      "id": "tr_neg_029",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Süre ve ceza eşiği (14 gün içinde cezasız cayma hakkı)",
+      "query": "Tüketici kredisi sözleşmesinden 14 gün içinde cayılması halinde erken kapama cezası ödenir mi?",
+      "positive_doc": "Tüketicinin Korunması Hakkında Kanun uyarınca tüketici, kredi sözleşmesinin kurulmasından itibaren on dört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin cayma hakkını kullanabilir.",
+      "hard_negative_doc": "Sabit faizli konut finansmanı sözleşmelerinde cayma süresi dışındaki vadeden önce toplu kapama işlemlerinde kalan vadeye göre yasal üst sınır dahilinde erken ödeme tazminatı talep edilebilir.",
+      "notes": "cezai şart ödemeksizin cayma vs erken ödeme tazminatı talep edilebilir."
+    },
+    {
+      "id": "tr_neg_030",
+      "category": "finans_ve_mevzuat_istisnalari",
+      "phenomenon": "Para politikası yönü (zorunlu karşılık artışı vs indirimi)",
+      "query": "TCMB'nin zorunlu karşılık oranlarını artırması bankacılık sistemindeki serbest likiditeyi nasıl etkiler?",
+      "positive_doc": "TCMB tarafından zorunlu karşılık oranlarının artırılması, bankaların merkez bankasında tutması gereken bloke kaynak tutarını yükselterek piyasadaki serbest kredi likiditesini daraltır.",
+      "hard_negative_doc": "TCMB tarafından zorunlu karşılık oranlarının indirilmesi, bankaların merkez bankasında tuttuğu bloke kaynak yükünü azaltarak piyasadaki serbest kredi likiditesini genişletir.",
+      "notes": "artırılması/daraltır vs indirilmesi/genişletir."
+    }
+  ]
+}

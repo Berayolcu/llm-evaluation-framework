@@ -1,0 +1,362 @@
+# ==============================================================================
+# berayolcu-bilge-eval — Deterministik Türkçe LLM Değerlendirme Manifestosu
+# ==============================================================================
+# Lisans Uyumu: Bilge Topluluk Lisansı 1.0 (bilge-community-1.0)
+# Atıf: Built with Bilge — https://bilge.gov.tr/license
+#       Bilge ile geliştirilmiştir — https://bilge.gov.tr/license
+#
+# Bu dosya, EleutherAI lm-evaluation-harness (>=0.4.13) ile BILGEM-AI/Bilge-9B-base
+# modelinin tekrarlanabilir (deterministic) değerlendirilmesi için tek doğruluk
+# kaynağıdır (single source of truth). Tekil lm_eval görev dosyaları
+# `configs/tasks/` dizininde doğrudan `--include_path` kullanımına hazırdır.
+# ==============================================================================
+
+suite_metadata:
+  project_id: berayolcu-bilge-eval
+  schema_version: "1.0.0"
+  license_spdx: "bilge-community-1.0"
+  license_url: "https://bilge.gov.tr/license"
+  attribution_en: "Built with Bilge — https://bilge.gov.tr/license"
+  attribution_tr: "Bilge ile geliştirilmiştir — https://bilge.gov.tr/license"
+  maintainer_note: >-
+    Bağımsız topluluk EvalOps modülüdür; TÜBİTAK veya TÜBİTAK BİLGEM tarafından
+    resmî olarak onaylandığı veya doğrulandığı beyan edilmez.
+
+target_model:
+  pretrained: "BILGEM-AI/Bilge-9B-base"
+  model_type: "base_completion"
+  apply_chat_template: false  # ZORUNLU: Bilge-9B-base saf tamamlama modelidir; sohbet şablonu kullanılmaz.
+  trust_remote_code: false
+  dtype: "bfloat16"
+  fp32_lm_head: true          # BF16 çıkarımda lm_head logit yuvarlama sapmasını engellemek için FP32 sabitleme.
+  max_length: 40960
+  batch_size: "auto"
+
+determinism:
+  random_seed: 42
+  numpy_seed: 42
+  torch_seed: 42
+  fewshot_random_seed: 42
+  generation_defaults:
+    do_sample: false
+    temperature: 0.0
+    top_p: 1.0
+
+# ------------------------------------------------------------------------------
+# Değerlendirme Profilleri (Zero-Shot vs Few-Shot & acc_norm Karşılaştırması)
+# ------------------------------------------------------------------------------
+evaluation_profiles:
+  official_repro:
+    description: "TÜBİTAK BİLGEM resmî benchmark setlerinin standart few-shot yeniden üretimi."
+    include_path: "configs/tasks"
+    group_name: "berayolcu_tr_official_suite"
+    tasks:
+      - name: tr_eval_hellaswag
+        num_fewshot: 10
+        primary_metric: acc_norm
+      - name: tr_eval_piqa
+        num_fewshot: 0
+        primary_metric: acc_norm
+      - name: tr_eval_arc_challenge
+        num_fewshot: 25
+        primary_metric: acc_norm
+      - name: tr_eval_gsm8k
+        num_fewshot: 5
+        primary_metric: exact_match
+      - name: tr_eval_ea_mt_1375
+        num_fewshot: 3
+        primary_metric: chrf
+
+  zero_shot_diagnostic:
+    description: "Saf temel modelin bağlam-içi örnek (in-context learning) olmadan ham olasılık dağılımı testi."
+    include_path: "configs/tasks"
+    override_num_fewshot: 0
+    tasks:
+      - tr_eval_hellaswag
+      - tr_eval_piqa
+      - tr_eval_arc_challenge
+      - tr_eval_gsm8k
+      - tr_eval_ea_mt_1375
+
+  ecosystem_extended:
+    description: "Türkçe NLP ekosistemi benchmark şablonları (TR-MMLU, CETVEL, Mukayese, TurBLiMP)."
+    include_path: "configs/tasks"
+    group_name: "berayolcu_tr_ecosystem_suite"
+    tasks:
+      - name: tr_eval_tr_mmlu
+        num_fewshot: 5
+        primary_metric: acc_norm
+      - name: tr_eval_cetvel
+        num_fewshot: 5
+        primary_metric: acc_norm
+      - name: tr_eval_mukayese
+        num_fewshot: 3
+        primary_metric: acc_norm
+      - name: tr_eval_turblimp
+        num_fewshot: 0
+        primary_metric: acc
+
+# ------------------------------------------------------------------------------
+# 1. Resmî Setlerin Yeniden Üretimi (BILGEM-AI Hugging Face Veri Setleri)
+# ------------------------------------------------------------------------------
+official_reproducibility_tasks:
+  tr_eval_hellaswag:
+    task_file: "configs/tasks/tr_eval_hellaswag.yaml"
+    dataset_path: "BILGEM-AI/Hellaswag-TR"
+    validation_split: "validation"
+    test_split: null
+    output_type: "multiple_choice"
+    num_fewshot: 10
+    doc_to_text: "{{ ctx if ctx is defined else question }}"
+    doc_to_choice: "{{ endings if endings is defined else (choices.text if choices is mapping else choices) }}"
+    doc_to_target: "{{ label | int if label is defined else answer }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      category: "common_sense_reasoning"
+      evalops_dimension: "Consistency & Truthfulness"
+      rationale: "Durumsal sağduyu; seçenek uzunluğu farkları nedeniyle acc_norm birincil metriktir."
+
+  tr_eval_piqa:
+    task_file: "configs/tasks/tr_eval_piqa.yaml"
+    dataset_path: "BILGEM-AI/PIQA-TR"
+    validation_split: "validation"
+    test_split: null
+    output_type: "multiple_choice"
+    num_fewshot: 0
+    doc_to_text: "Soru: {{ goal }}\nCevap:"
+    doc_to_choice: "{{ [sol1, sol2] }}"
+    doc_to_target: "{{ label | int if label is defined else answer | int }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      category: "physical_common_sense"
+      evalops_dimension: "Truthfulness & Robustness"
+      rationale: "Fiziksel etkileşim sağduyusu; Türkçe eklemeli yapıda uzunluk normalizasyonu kritiktir."
+
+  tr_eval_arc_challenge:
+    task_file: "configs/tasks/tr_eval_arc_challenge.yaml"
+    dataset_path: "BILGEM-AI/ARC-Challenge-TR"
+    validation_split: null
+    test_split: "test"
+    training_split: "train"
+    output_type: "multiple_choice"
+    num_fewshot: 25
+    doc_to_text: "Soru: {{ question }}\nCevap:"
+    doc_to_choice: "{{ choices.text }}"
+    doc_to_target: "{{ choices.label.index(answerKey) }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      category: "scientific_reasoning"
+      evalops_dimension: "Truthfulness & Clarity"
+      rationale: "Zorlayıcı fen/bilim soruları; 25-shot bağlam-içi öğrenme ile taban model performansı ölçülür."
+
+  tr_eval_gsm8k:
+    task_file: "configs/tasks/tr_eval_gsm8k.yaml"
+    dataset_path: "BILGEM-AI/GSM8K-TR"
+    training_split: "train"
+    test_split: "test"
+    output_type: "generate_until"
+    num_fewshot: 5
+    doc_to_text: "Soru: {{ question }}\nÇözüm:"
+    doc_to_target: "{{ answer }}"
+    generation_kwargs:
+      until:
+        - "Soru:"
+        - "\n\n"
+        - "</s>"
+      do_sample: false
+      temperature: 0.0
+      max_gen_toks: 512
+    filter_list:
+      - name: "strict-match"
+        filter:
+          - function: "regex"
+            regex_pattern: "#### (\\-?[0-9\\.\\,]+)"
+          - function: "take_first"
+      - name: "flexible-extract"
+        filter:
+          - function: "regex"
+            group_select: -1
+            regex_pattern: "(-?[$0-9.,]{2,})|(-?[0-9]+)"
+          - function: "take_first"
+    metric_list:
+      - metric: exact_match
+        aggregation: mean
+        higher_is_better: true
+        ignore_case: true
+        ignore_punctuation: false
+        regexes_to_ignore:
+          - ","
+          - "\\$"
+          - "(?s).*#### "
+          - "\\.$"
+    metadata:
+      version: 1.0
+      category: "mathematical_reasoning"
+      evalops_dimension: "Consistency & Efficiency"
+      rationale: "Çok adımlı aritmetik akıl yürütme; deterministik greedy decoding zorunludur."
+
+  tr_eval_ea_mt_1375:
+    task_file: "configs/tasks/tr_eval_ea_mt_1375.yaml"
+    dataset_path: "BILGEM-AI/EA-MT-Benchmark-1375"
+    test_split: "test"
+    output_type: "generate_until"
+    num_fewshot: 3
+    doc_to_text: "Aşağıdaki İngilizce metni özel isim ve varlık bütünlüğünü koruyarak Türkçeye çevir:\nİngilizce: {{ source }}\nTürkçe:"
+    doc_to_target: "{{ target }}"
+    generation_kwargs:
+      until:
+        - "\n"
+        - "İngilizce:"
+      do_sample: false
+      temperature: 0.0
+      max_gen_toks: 256
+    metric_list:
+      - metric: bleu
+        aggregation: bleu
+        higher_is_better: true
+      - metric: chrf
+        aggregation: chrf
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      category: "entity_aware_machine_translation"
+      evalops_dimension: "Truthfulness & Clarity"
+      rationale: "1.375 örnekli varlık duyarlı EN->TR çeviri kıyaslaması; morfolojik çekim doğruluğu için chrF kritik metriktir."
+
+# ------------------------------------------------------------------------------
+# 2. Ekosistem Benchmark Entegrasyon Şablonları
+# ------------------------------------------------------------------------------
+ecosystem_benchmark_templates:
+  tr_eval_tr_mmlu:
+    task_file: "configs/tasks/tr_eval_tr_mmlu.yaml"
+    template_status: "integration_template"
+    dataset_path: "alibayram/turkish_mmlu"
+    alternative_datasets:
+      - "malhajar/mmlu-tr"
+    test_split: "test"
+    output_type: "multiple_choice"
+    num_fewshot: 5
+    doc_to_text: "Soru: {{ question }}\nA) {{ choices[0] }}\nB) {{ choices[1] }}\nC) {{ choices[2] }}\nD) {{ choices[3] }}\nDoğru Seçenek:"
+    doc_to_choice: ["A", "B", "C", "D"]
+    doc_to_target: "{{ answer }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      benchmark_family: "TR-MMLU"
+      description: "Çok disiplinli Türkçe akademik ve kültürel bilgi değerlendirme şablonu."
+
+  tr_eval_cetvel:
+    task_file: "configs/tasks/tr_eval_cetvel.yaml"
+    template_status: "integration_template"
+    dataset_path: "KUIS-AI/Cetvel"
+    reference_url: "https://huggingface.co/spaces/KUIS-AI/Cetvel"
+    test_split: "test"
+    output_type: "multiple_choice"
+    num_fewshot: 5
+    doc_to_text: "Bağlam ve Soru:\n{{ prompt }}\nYanıt:"
+    doc_to_choice: "{{ choices }}"
+    doc_to_target: "{{ label }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      benchmark_family: "CETVEL"
+      description: "KUIS AI CETVEL (7 kategori, 23 görev) Türkçe dil anlama/üretim/kültür benchmark entegrasyon şablonu."
+      customization_note: "CETVEL alt görevlerine göre `dataset_path` ve `dataset_name` alanlarını hedef alt kümeye yönlendirin."
+
+  tr_eval_mukayese:
+    task_file: "configs/tasks/tr_eval_mukayese.yaml"
+    template_status: "integration_template"
+    dataset_path: "mukayese/nli_tr"
+    alternative_datasets:
+      - "mukayese/news_cat"
+      - "mukayese/trnews_64"
+    test_split: "test"
+    output_type: "multiple_choice"
+    num_fewshot: 3
+    doc_to_text: "Öncül: {{ premise }}\nHipotez: {{ hypothesis }}\nİlişki (gerektirir / nötr / çelişir):"
+    doc_to_choice: ["gerektirir", "nötr", "çelişir"]
+    doc_to_target: "{{ label }}"
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      benchmark_family: "Mukayese"
+      description: "Türkçe doğal dil çıkarımı (NLI) ve sınıflandırma görevleri için Mukayese entegrasyon şablonu."
+
+  tr_eval_turblimp:
+    task_file: "configs/tasks/tr_eval_turblimp.yaml"
+    template_status: "integration_template"
+    dataset_path: "juletxara/turblimp"
+    dataset_name: "passives"
+    available_phenomena:
+      - anaphor_agreement
+      - argument_structure_ditransitive
+      - argument_structure_transitive
+      - binding
+      - determiners
+      - ellipsis
+      - irregular_forms
+      - island_effects
+      - nominalization
+      - npi_licensing
+      - passives
+      - quantifiers
+      - relative_clauses
+      - scrambling
+      - subject_agreement
+      - suspended_affixation
+    test_split: "train"
+    output_type: "multiple_choice"
+    num_fewshot: 0
+    doc_to_text: ""
+    doc_to_choice: "{{ [sentence_good, sentence_bad] }}"
+    doc_to_target: 0
+    metric_list:
+      - metric: acc
+        aggregation: mean
+        higher_is_better: true
+      - metric: acc_norm
+        aggregation: mean
+        higher_is_better: true
+    metadata:
+      version: 1.0
+      benchmark_family: "TurBLiMP"
+      description: "Türkçe minimal dilbilgisi çiftleri (16 olgu); dilbilgisel cümleye daha yüksek log-olasılık atama başarısını ölçer."

@@ -1,0 +1,12 @@
+# Python & Sanal Ortam
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Sentetik veya yerel değerlendirme çıktıları (klasör yapısı .gitkeep ile korunur)
+bilge-eval/results/*.json
+bilge-eval/results/*.md
+!bilge-eval/results/.gitkeep

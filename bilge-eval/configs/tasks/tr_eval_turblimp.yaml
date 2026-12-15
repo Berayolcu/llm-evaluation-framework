@@ -1,0 +1,40 @@
+task: tr_eval_turblimp
+dataset_path: juletxara/turblimp
+dataset_name: passives
+test_split: train
+output_type: multiple_choice
+num_fewshot: 0
+fewshot_delimiter: "\n\n"
+target_delimiter: ""
+doc_to_text: ""
+doc_to_choice: "{{ [sentence_good, sentence_bad] }}"
+doc_to_target: 0
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  template_status: ecosystem_integration
+  benchmark_family: TurBLiMP
+  available_phenomena:
+    - anaphor_agreement
+    - argument_structure_ditransitive
+    - argument_structure_transitive
+    - binding
+    - determiners
+    - ellipsis
+    - irregular_forms
+    - island_effects
+    - nominalization
+    - npi_licensing
+    - passives
+    - quantifiers
+    - relative_clauses
+    - scrambling
+    - subject_agreement
+    - suspended_affixation
+  source_manifest: configs/bilge_9b_tr_benchmarks.yaml

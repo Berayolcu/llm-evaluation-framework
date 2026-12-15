@@ -1,0 +1,15 @@
+group: berayolcu_tr_official_suite
+task:
+  - tr_eval_hellaswag
+  - tr_eval_piqa
+  - tr_eval_arc_challenge
+  - tr_eval_gsm8k
+  - tr_eval_ea_mt_1375
+aggregate_metric_list:
+  - metric: acc_norm
+    aggregation: mean
+    weight_by_size: false
+metadata:
+  version: 1.0
+  project_id: berayolcu-bilge-eval
+  attribution: "Built with Bilge — https://bilge.gov.tr/license"

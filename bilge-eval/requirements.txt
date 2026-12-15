@@ -1,0 +1,24 @@
+# berayolcu-bilge-eval — EvalOps Bağımlılık Listesi
+# Built with Bilge — https://bilge.gov.tr/license
+# Bilge ile geliştirilmiştir — https://bilge.gov.tr/license
+
+# Temel LLM ve Değerlendirme Çerçevesi
+transformers>=5.0.0
+lm-eval>=0.4.13
+torch>=2.4.0
+accelerate>=1.0.0
+datasets>=3.0.0
+
+# Türkçe Embedding Değerlendirmesi (MacBook Air M1 MPS / CPU / GPU)
+sentence-transformers>=3.0.0
+
+# Sayısal Hesaplama, Raporlama ve Yapılandırma
+numpy>=1.26.0
+pandas>=2.2.0
+pyyaml>=6.0.1
+
+# Çeviri (EA-MT-Benchmark-1375) ve Model Dosyası Desteği
+sacrebleu>=2.4.0
+huggingface-hub>=0.26.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
