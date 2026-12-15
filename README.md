@@ -24,7 +24,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 | :---: | :--- | :--- | :---: |
 | **01** | [Sembolik Yapay Zekâdan Büyük Dil Modellerine: Evrim, Mimari ve Değerlendirme Bilinci](medium-articles/01-ai-evolution.md) | Tarihsel evrim, Attention, Türkçe tokenizasyon, değerlendirme bilinci | ✅ Yayımlandı |
 | **02** | [Yapay Zekanın Vicdanı: LLM Değerlendirme Parametreleri ve EvalOps](medium-articles/02-llm-evaluation-parameters-and-evalops.md) | 8 temel parametre, trade-off dengesi, yaşayan pratik olarak EvalOps | ✅ Yayımlandı |
-| **03** | Stanford HELM Yaklaşımı: Bütüncül Değerlendirme Taksonomisi | Senaryo × metrik matrisi, kapsama alanı ve şeffaflık ilkeleri | 📝 Planlandı |
+| **03** | [Tek Bir Skorun Ötesinde: Stanford HELM, Akıl Yürütme Senaryoları ve Değerlendirme Pratiği](medium-articles/03-stanford-helm-reasoning-and-evaluation-practice.md) | Stanford HELM ilkeleri, akıl yürütme senaryoları, kalibrasyon, uygulamalı puanlama ve hibrit EvalOps | ✅ Yayımlandı |
 | **04** | Senaryo Bazlı Akıl Yürütme Analizleri | Aritmetik akıl yürütme, mantıksal tümdengelim ve sağduyu | 📝 Planlandı |
 | **05** | Doğruluk, Kalibrasyon ve Halüsinasyon Ölçümü | `Truthfulness`, güven kalibrasyonu ve bilmediğini kabul etme | 📝 Planlandı |
 | **06** | Sağlamlık, Güvenlik ve Adalet Değerlendirmesi | `Robustness`, `Safety`, `Bias`, kör nokta testleri ve KVKK/GDPR uyumu | 📝 Planlandı |
