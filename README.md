@@ -18,7 +18,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 
 ## Yazı Dizisi Yol Haritası (`medium-articles/`)
 
-[`medium-articles/`](medium-articles/) klasörü altında ilerleyen **11 bölümlük** genel LLM Değerlendirme ve EvalOps yazı dizisi, teoriden uygulamaya uzanan ana omurgayı oluşturur:
+[`medium-articles/`](medium-articles/) klasörü altında ilerleyen genel LLM Değerlendirme ve EvalOps yazı dizisi, teoriden uygulamaya uzanan ana omurgayı oluşturur:
 
 | Bölüm | Başlık / Kapsam | Odak Boyutları | Durum |
 | :---: | :--- | :--- | :---: |
@@ -33,6 +33,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 | **09** | [Sayılar Yalan Söylemez, Akıl Yürütme Çöker: Aritmetik Değerlendirme ve Stanford HELM Perspektifi](medium-articles/09-arithmetic-quantitative-reasoning-and-stanford-helm.md) | Aritmetik ve sayısal akıl yürütme, 3 adımlı çözüm zinciri, `GSM8K`, `MATH`, `Chain-of-Thought` ve tuzak testleri | ✅ Yayımlandı |
 | **10** | [Bilgi Değil, Geçerlilik: Mantıksal Akıl Yürütme, Çıkarım Zinciri ve Stanford HELM Perspektifi](medium-articles/10-logical-deductive-reasoning-and-stanford-helm.md) | Mantıksal geçerlilik, 3 adımlı çıkarım zinciri, `Synthetic Reasoning`, `Dyck`, `bAbI`, `LSAT` ve paradoks testleri | ✅ Yayımlandı |
 | **11** | [Katı Kurallar ve Yazılmamış Gerçekler: Instruction Following, Commonsense Reasoning ve Stanford HELM](medium-articles/11-instruction-following-commonsense-reasoning-and-stanford-helm.md) | `INSTRUCT` kısıt ve format sadakati, `COMMON` dünya modelleme, `HELM Instruct`, `HellaSwag`, `OpenBookQA` ve kültürel kalibrasyon | ✅ Yayımlandı |
+| **12** | [Satır Arasını Okumak ve Doğru Sesi Bulmak: Reading Comprehension, Language & Communication ve Stanford HELM](medium-articles/12-reading-comprehension-language-communication-and-stanford-helm.md) | `READING` metne sadakat, `LANG` üslup ve hedef kitle adaptasyonu, `NarrativeQA`, `QuAC`, `XSUM` ve `HELM Instruct` | ✅ Yayımlandı |
 
 ---
 
@@ -41,7 +42,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 ```text
 llm-evaluation-framework/
 ├── README.md            # Genel değerlendirme mimarisi ve yazı dizisi yol haritası
-├── medium-articles/     # 11 bölümlük genel LLM değerlendirme & EvalOps yazı dizisi
+├── medium-articles/     # Genel LLM değerlendirme & EvalOps yazı dizisi ve görselleri
 └── bilge-eval/          # İlk uygulamalı vaka çalışması (TÜBİTAK BİLGEM BİLGE ailesi)
 ```
 
