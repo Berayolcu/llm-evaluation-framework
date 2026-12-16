@@ -34,6 +34,7 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 | **10** | [Bilgi Değil, Geçerlilik: Mantıksal Akıl Yürütme, Çıkarım Zinciri ve Stanford HELM Perspektifi](medium-articles/10-logical-deductive-reasoning-and-stanford-helm.md) | Mantıksal geçerlilik, 3 adımlı çıkarım zinciri, `Synthetic Reasoning`, `Dyck`, `bAbI`, `LSAT` ve paradoks testleri | ✅ Yayımlandı |
 | **11** | [Katı Kurallar ve Yazılmamış Gerçekler: Instruction Following, Commonsense Reasoning ve Stanford HELM](medium-articles/11-instruction-following-commonsense-reasoning-and-stanford-helm.md) | `INSTRUCT` kısıt ve format sadakati, `COMMON` dünya modelleme, `HELM Instruct`, `HellaSwag`, `OpenBookQA` ve kültürel kalibrasyon | ✅ Yayımlandı |
 | **12** | [Satır Arasını Okumak ve Doğru Sesi Bulmak: Reading Comprehension, Language & Communication ve Stanford HELM](medium-articles/12-reading-comprehension-language-communication-and-stanford-helm.md) | `READING` metne sadakat, `LANG` üslup ve hedef kitle adaptasyonu, `NarrativeQA`, `QuAC`, `XSUM` ve `HELM Instruct` | ✅ Yayımlandı |
+| **13** | [Hayal Gücünün Sınırı ve Belleğin Sadakati: Creative Transformation, Memory & Retrieval ve Stanford HELM](medium-articles/13-creative-transformation-memory-retrieval-and-stanford-helm.md) | `CREATIVE` özgünlük–anlam sadakati, `MEMORY` bağlam sürekliliği, `MS MARCO`, `QuAC` ve *Lost in the Middle* | ✅ Yayımlandı |
 
 ---
 
