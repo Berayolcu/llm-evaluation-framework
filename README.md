@@ -31,8 +31,8 @@ Bu depo, **tek bir modele veya sağlayıcıya bağlı kalmaksızın** Büyük Di
 | **07** | [Sinyal, Gürültü ve Kırılmazlık: Efficiency, Robustness ve Stanford HELM Perspektifi](medium-articles/07-efficiency-robustness-and-stanford-helm-perspective.md) | `Efficiency`, `Robustness`, sinyal/gürültü, verbosity bias, pertürbasyon değişmezliği ve çelişki tespiti | ✅ Yayımlandı |
 | **08** | [Kusursuz Model Yoktur, Dengeli Sistem Vardır: Parametre Çakışmaları (Trade-off), Senaryo Tasarımı ve Stanford HELM](medium-articles/08-parameter-trade-offs-scenario-design-and-stanford-helm.md) | 7 parametre çakışması, Pareto sınırı, 12 değerlendirme senaryosu, Senaryo × Metrik matrisi ve negatif kısıtlama stres testleri | ✅ Yayımlandı |
 | **09** | [Sayılar Yalan Söylemez, Akıl Yürütme Çöker: Aritmetik Değerlendirme ve Stanford HELM Perspektifi](medium-articles/09-arithmetic-quantitative-reasoning-and-stanford-helm.md) | Aritmetik ve sayısal akıl yürütme, 3 adımlı çözüm zinciri, `GSM8K`, `MATH`, `Chain-of-Thought` ve tuzak testleri | ✅ Yayımlandı |
-| **10** | Gömme (Embedding) ve RAG Değerlendirme Mimarisi | Recall@K, MRR, zorlayıcı negatif ayrım marjı, bağlamsal sadakat | 📝 Planlandı |
-| **11** | Üretimde Sürekli EvalOps ve Regresyon Yönetimi | CI/CD değerlendirme kapıları, sürüm izleme ve canlı performans denetimi | 📝 Planlandı |
+| **10** | [Bilgi Değil, Geçerlilik: Mantıksal Akıl Yürütme, Çıkarım Zinciri ve Stanford HELM Perspektifi](medium-articles/10-logical-deductive-reasoning-and-stanford-helm.md) | Mantıksal geçerlilik, 3 adımlı çıkarım zinciri, `Synthetic Reasoning`, `Dyck`, `bAbI`, `LSAT` ve paradoks testleri | ✅ Yayımlandı |
+| **11** | [Katı Kurallar ve Yazılmamış Gerçekler: Instruction Following, Commonsense Reasoning ve Stanford HELM](medium-articles/11-instruction-following-commonsense-reasoning-and-stanford-helm.md) | `INSTRUCT` kısıt ve format sadakati, `COMMON` dünya modelleme, `HELM Instruct`, `HellaSwag`, `OpenBookQA` ve kültürel kalibrasyon | ✅ Yayımlandı |
 
 ---
 
